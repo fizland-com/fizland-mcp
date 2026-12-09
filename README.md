@@ -11,7 +11,10 @@
 [![Auth](https://img.shields.io/badge/Auth-None_Required-18181B?style=flat-square)](#quick-connect)
 [![License](https://img.shields.io/badge/License-MIT-18181B?style=flat-square)](./LICENSE)
 
-[Documentation](https://fizland.com/docs/ai) · [Discovery Card](https://fizland.com/.well-known/mcp.json) · [OpenAPI 3.1](https://fizland.com/openapi.json) · [Live Digests](https://fizland.com/digests) · [Data Methodology](https://fizland.com/methodology) · [Fizland Platform](https://fizland.com)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.fizland--com-18181B?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=fizland)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence/badges/score.svg)](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence)
+
+[Documentation](https://fizland.com/docs/ai) · [Glama Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence) · [Discovery Card](https://fizland.com/.well-known/mcp.json) · [OpenAPI 3.1](https://fizland.com/openapi.json) · [Live Digests](https://fizland.com/digests) · [Data Methodology](https://fizland.com/methodology) · [Fizland Platform](https://fizland.com)
 
 </div>
 
