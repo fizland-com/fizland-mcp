@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "com.fizland/market-intelligence",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fizland-com/fizland-mcp",
   "title": "Fizland US Stock Market & SEC Disclosures",
-  "description": "Free public read-only MCP server for US stock market intelligence: 11,400+ live US stocks & ETFs, 9,500+ SEC Form 13F institutional fund & superinvestor portfolios, SEC Form 4 corporate insider trades, US Congressional STOCK Act disclosures, analyst consensus, earnings & macro calendars, and auto-updating market digests in 6 languages.",
+  "description": "Free read-only US market MCP: 9,500+ SEC 13F funds, Form 4 insiders, Congress trades & 25 digests",
   "version": "1.2.0",
   "websiteUrl": "https://fizland.com",
   "repository": {
