@@ -4,6 +4,8 @@
 
 ### Public Read-Only MCP Server & OpenAPI 3.1 Spec for US Market & SEC Disclosures
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fizland-com-fizland-mcp-f0e86802/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fizland-com-fizland-mcp-f0e86802)
+
 [![Endpoint](https://img.shields.io/badge/MCP_Endpoint-fizland.com%2Fapi%2Fmcp-FF573F?style=flat-square)](https://fizland.com/docs/ai)
 [![Tools](https://img.shields.io/badge/Tools-18_Read--Only-18181B?style=flat-square)](#available-mcp-tools-18-read-only-tools)
 [![Digests](https://img.shields.io/badge/Live_Digests-25_Auto--Updating-18181B?style=flat-square)](https://fizland.com/digests)
