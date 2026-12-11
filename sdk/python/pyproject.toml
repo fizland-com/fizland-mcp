@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fizland"
+version = "0.2.0"
+description = "Zero-dependency Python SDK for Fizland US Smart Money & SEC Filings Intelligence (20 read-only MCP tools: 13F hedge funds, Form 4 insiders, US Congress STOCK Act, Smart Money Score & Copy-Trade Backtester)."
+readme = "../../README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Fizland", email = "info@fizland.com" }]
+keywords = [
+    "sec",
+    "13f",
+    "form-4",
+    "congress-trades",
+    "hedge-funds",
+    "smart-money",
+    "mcp",
+    "stocks",
+    "fintech",
+    "ai-agents",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.urls]
+Homepage = "https://fizland.com"
+Documentation = "https://fizland.com/docs/ai"
+Repository = "https://github.com/fizland-com/fizland-mcp"
+"Smart Money Leaderboard" = "https://fizland.com/smart-money-score"
+"Copy-Trade Backtester" = "https://fizland.com/backtest"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fizland*"]

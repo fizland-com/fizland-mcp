@@ -1,0 +1,64 @@
+{
+  "name": "Fizland Smart Money Alerts (MCP -> Telegram / Slack)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://fizland.com/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "Accept", "value": "application/json, text/event-stream" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_smart_money_leaderboard\",\"arguments\":{\"limit\":5,\"locale\":\"en\"}}}",
+        "options": {}
+      },
+      "id": "fizland-mcp-call",
+      "name": "Query Fizland MCP (Smart Money Top 5)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst rows = res?.result?.structuredContent?.leaderboard || [];\nconst lines = rows.map(r => `#${r.rank} $${r.ticker} — ${r.score}/100 (${r.holders13f} 13F funds)`);\nreturn [{ json: { message: 'Fizland Smart Money Score Top 5:\\n' + lines.join('\\n') + '\\nhttps://fizland.com/smart-money-score' } }];"
+      },
+      "id": "format-alert",
+      "name": "Format Alert Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [[{ "node": "Query Fizland MCP (Smart Money Top 5)", "type": "main", "index": 0 }]]
+    },
+    "Query Fizland MCP (Smart Money Top 5)": {
+      "main": [[{ "node": "Format Alert Message", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

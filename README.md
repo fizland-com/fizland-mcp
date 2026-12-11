@@ -5,7 +5,8 @@
 ### Public Read-Only MCP Server & OpenAPI 3.1 Spec for US Market & SEC Disclosures
 
 [![Endpoint](https://img.shields.io/badge/MCP_Endpoint-fizland.com%2Fapi%2Fmcp-FF573F?style=flat-square)](https://fizland.com/docs/ai)
-[![Tools](https://img.shields.io/badge/Tools-18_Read--Only-18181B?style=flat-square)](#available-mcp-tools-18-read-only-tools)
+[![Tools](https://img.shields.io/badge/Tools-20_Read--Only-18181B?style=flat-square)](#available-mcp-tools-20-read-only-tools)
+[![Python SDK](https://img.shields.io/badge/Python_SDK-pip_install_fizland-0EA5E9?style=flat-square)](#python-sdk-zero-dependencies)
 [![Digests](https://img.shields.io/badge/Live_Digests-25_Auto--Updating-18181B?style=flat-square)](https://fizland.com/digests)
 [![Locales](https://img.shields.io/badge/Languages-6_Locales-18181B?style=flat-square)](#endpoints--discovery)
 [![Auth](https://img.shields.io/badge/Auth-None_Required-18181B?style=flat-square)](#quick-connect)
@@ -14,7 +15,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.fizland--com-18181B?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=fizland)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence/badges/score.svg)](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence)
 
-[Documentation](https://fizland.com/docs/ai) · [Glama Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence) · [Discovery Card](https://fizland.com/.well-known/mcp.json) · [OpenAPI 3.1](https://fizland.com/openapi.json) · [Live Digests](https://fizland.com/digests) · [Data Methodology](https://fizland.com/methodology) · [Fizland Platform](https://fizland.com)
+[Documentation](https://fizland.com/docs/ai) · [Smart Money Score](https://fizland.com/smart-money-score) · [Copy-Trade Backtester](https://fizland.com/backtest) · [2026 Research](https://fizland.com/research/state-of-smart-money) · [Free Widgets](https://fizland.com/embed) · [Glama Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence) · [OpenAPI 3.1](https://fizland.com/openapi.json) · [Fizland Platform](https://fizland.com)
 
 </div>
 
@@ -30,7 +31,7 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 - **AI Plugin Manifest:** `https://fizland.com/.well-known/ai-plugin.json`
 - **Authentication:** None required (public, read-only)
 - **Markdown Negotiation:** Send `Accept: text/markdown` or append `?format=markdown` to any public `https://fizland.com/...` URL
-- **RSS 2.0 Feeds:** `https://fizland.com/feed.xml` · `https://fizland.com/digests/feed.xml`
+- **RSS 2.0 & JSON Feed 1.1:** `https://fizland.com/feed.xml` · `https://fizland.com/feed.json` · `https://fizland.com/digests/feed.xml`
 - **LLMs Guides:** `/llms.txt` · `/llms-full.txt` · `/llms-ru.txt`
 
 ## Quick Connect
@@ -62,7 +63,43 @@ Add to your MCP configuration (for example `.cursor/mcp.json`):
 2. Enter `https://fizland.com/openapi.json`.
 3. Set **Authentication** to **None** (public read-only endpoints).
 
-## Available MCP Tools (18 Read-Only Tools)
+## Python SDK (Zero Dependencies)
+
+Install directly from GitHub (standard library only, Python 3.9+, no API key required):
+
+```bash
+pip install "git+https://github.com/fizland-com/fizland-mcp.git#subdirectory=sdk/python"
+```
+
+```python
+from fizland import FizlandClient
+
+fiz = FizlandClient()
+
+# Live Top-10 US Stocks by Fizland Smart Money Score (0–100)
+top = fiz.get_smart_money_leaderboard(limit=10)
+print(top.markdown)
+
+# Compare NVDA, AAPL, and MSFT across 13F funds, Form 4 insiders & Congress
+cmp = fiz.compare_smart_money(["NVDA", "AAPL", "MSFT"])
+print(cmp.markdown)
+
+# Simulate a 3Y Copy-Trade Backtest ($10,000 in 3/3 Smart Money Overlap vs S&P 500)
+sim = fiz.simulate_copy_trade_strategy("smart-money-overlap", amount=10_000, horizon="3y")
+print(sim.structured["alphaPct"])
+```
+
+## 5 Copy-Paste AI Agent Recipes (`examples/`)
+
+| Recipe | Stack | What It Builds |
+| --- | --- | --- |
+| [`examples/01_claude_hedge_fund_analyst.py`](./examples/01_claude_hedge_fund_analyst.py) | Anthropic Claude + Fizland SDK | 5-bullet institutional memo combining live SEC 13F, Form 4 & Congress data |
+| [`examples/02_openai_morning_briefing_bot.py`](./examples/02_openai_morning_briefing_bot.py) | OpenAI + Fizland SDK | Automated daily US Smart Money morning briefing |
+| [`examples/03_backtest_congress_and_ceo_buys.py`](./examples/03_backtest_congress_and_ceo_buys.py) | Pure Python + Fizland SDK | Side-by-side 3Y Copy-Trade Backtest table (`Pelosi` vs `Buffett` vs `3/3 Overlap` vs `SPY`) |
+| [`examples/04_langchain_crewai_research_tool.py`](./examples/04_langchain_crewai_research_tool.py) | LangChain / CrewAI / LlamaIndex | Drop-in agent tool functions for multi-ticker Smart Money research |
+| [`examples/05_n8n_smart_money_alerts_workflow.json`](./examples/05_n8n_smart_money_alerts_workflow.json) | n8n (Import JSON) | Zero-code 6-hour Smart Money leaderboard poller for Slack / Telegram / Discord |
+
+## Available MCP Tools (20 Read-Only Tools)
 
 | Tool | Description | Key Parameters |
 | --- | --- | --- |
@@ -84,6 +121,8 @@ Add to your MCP configuration (for example `.cursor/mcp.json`):
 | `get_fed_rate_outlook` | Live NY Fed EFFR, official FOMC schedule & market-implied rate decision odds | `locale?` |
 | `get_ipo_and_fundraising` | Upcoming/recent US IPO calendar entries and major corporate financing rounds | `locale?` |
 | `get_market_digests` | Access all 25 live auto-updated cross-layer Smart Money digests in 6 languages | `slug?`, `locale?` |
+| `get_smart_money_leaderboard` | Live Top-50 US stocks ranked by transparent Fizland Smart Money Score (0–100) | `limit?`, `locale?` |
+| `simulate_copy_trade_strategy` | 1Y/3Y/5Y Copy-Trade Backtester comparing 6 US Smart Money strategies vs S&P 500 (SPY) | `strategy?`, `amount?`, `horizon?`, `weighting?` |
 
 ## Direct JSON-RPC & Markdown Examples
 
