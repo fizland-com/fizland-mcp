@@ -5,11 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 import json
 from typing import Any
-from urllib import error, request
+from urllib import error, parse, request
 
 DEFAULT_BASE_URL = "https://fizland.com"
 DEFAULT_MCP_ENDPOINT = "https://fizland.com/api/mcp"
-DEFAULT_USER_AGENT = "fizland-python-sdk/0.2.0 (+https://fizland.com)"
+DEFAULT_USER_AGENT = "fizland-python-sdk/0.3.0 (+https://fizland.com)"
 
 
 class FizlandError(RuntimeError):
@@ -106,6 +106,40 @@ class FizlandClient:
         )
         with request.urlopen(req, timeout=self.timeout) as resp:
             return resp.read().decode("utf-8")
+
+    def get_json(self, path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Fetch a public read-only Fizland JSON endpoint."""
+        clean_path = path if path.startswith("/") else f"/{path}"
+        query = f"?{parse.urlencode(params)}" if params else ""
+        req = request.Request(
+            f"{self.base_url}{clean_path}{query}",
+            headers={"Accept": "application/json", "User-Agent": self.user_agent},
+        )
+        try:
+            with request.urlopen(req, timeout=self.timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")[:300]
+            raise FizlandError(f"HTTP {exc.code} from Fizland API: {body}") from exc
+        except error.URLError as exc:
+            raise FizlandError(f"Network error contacting Fizland API: {exc}") from exc
+
+    def fetch_top_ranking(self, slug: str, *, locale: str = "en") -> str:
+        """Fetch a live /top/* Smart Money leaderboard in compact Markdown."""
+        prefix = "" if locale == "en" else f"/{locale.lower()}"
+        return self.fetch_markdown(f"{prefix}/top/{slug}")
+
+    def get_insider_signal_mix(self, *, days: int = 365) -> dict[str, Any]:
+        """Return market-wide Rule 10b5-1 vs discretionary Code P open-market signal mix."""
+        return self.get_json("/api/track-record", {"kind": "insider-mix", "days": days})
+
+    def get_ticker_insider_track_record(self, ticker: str) -> dict[str, Any]:
+        """Return Rule 10b5-1 signal mix and post-disclosure +30d/+90d/+180d returns for a ticker."""
+        return self.get_json("/api/track-record", {"kind": "ticker-insiders", "ticker": ticker.upper()})
+
+    def get_politician_track_record(self, person_id: str) -> dict[str, Any]:
+        """Return audited post-disclosure +30d/+90d/+180d track record for a US politician."""
+        return self.get_json("/api/track-record", {"kind": "politician", "id": person_id})
 
     # --- High-level typed shortcuts for the most popular Fizland MCP tools ---
 

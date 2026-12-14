@@ -66,6 +66,29 @@ class FizlandClientTests(unittest.TestCase):
             with self.assertRaises(FizlandError):
                 FizlandClient().call_tool("nonexistent_tool")
 
+    def test_track_record_and_top_ranking_helpers(self) -> None:
+        mix_payload = {
+            "lookbackDays": 365,
+            "signalMix": {
+                "discretionaryBuys": {"count": 420},
+                "plannedSales10b51": {"count": 1800},
+                "plannedSaleSharePct": 72.5,
+            },
+        }
+        with patch("urllib.request.urlopen", return_value=_FakeResponse(json.dumps(mix_payload))) as mock_open:
+            client = FizlandClient()
+            res = client.get_insider_signal_mix(days=180)
+            self.assertEqual(res["signalMix"]["discretionaryBuys"]["count"], 420)
+            req = mock_open.call_args[0][0]
+            self.assertIn("/api/track-record?kind=insider-mix&days=180", req.full_url)
+
+        with patch("urllib.request.urlopen", return_value=_FakeResponse("# Biggest CEO Buys\n")) as mock_open:
+            md = FizlandClient().fetch_top_ranking("biggest-ceo-insider-buys", locale="ru")
+            self.assertIn("Biggest CEO Buys", md)
+            req = mock_open.call_args[0][0]
+            self.assertTrue(req.full_url.endswith("/ru/top/biggest-ceo-insider-buys"))
+            self.assertEqual(req.get_header("Accept"), "text/markdown")
+
 
 if __name__ == "__main__":
     unittest.main()
