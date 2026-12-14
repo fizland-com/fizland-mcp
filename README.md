@@ -14,6 +14,7 @@
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.fizland--com-18181B?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=fizland)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence/badges/score.svg)](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence)
+[![fizland-com/fizland-mcp MCP server](https://glama.ai/mcp/servers/fizland-com/fizland-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fizland-com/fizland-mcp)
 
 [Documentation](https://fizland.com/docs/ai) · [Top Rankings](https://fizland.com/top) · [Smart Money Score (A+..F)](https://fizland.com/smart-money-score) · [2026 MCP Benchmark](https://fizland.com/research/best-stock-market-mcp-servers-2026) · [SMC vs Real SEC Data](https://fizland.com/research/smart-money-concepts-vs-sec-smart-money) · [Comparisons](https://fizland.com/compare) · [Glama Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence) · [OpenAPI 3.1](https://fizland.com/openapi.json)
 
