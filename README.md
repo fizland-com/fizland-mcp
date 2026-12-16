@@ -9,6 +9,9 @@
 [![Endpoint](https://img.shields.io/badge/MCP_Endpoint-fizland.com%2Fapi%2Fmcp-FF573F?style=flat-square)](https://fizland.com/docs/ai)
 [![Tools](https://img.shields.io/badge/Tools-20_Read--Only-18181B?style=flat-square)](#available-mcp-tools-20-read-only-tools)
 [![PyPI](https://img.shields.io/pypi/v/fizland?label=PyPI&color=0EA5E9&style=flat-square)](https://pypi.org/project/fizland/)
+[![npm](https://img.shields.io/npm/v/%40fizland%2Fmcp?label=npm%20%40fizland%2Fmcp&color=CB3837&style=flat-square)](https://www.npmjs.com/package/@fizland/mcp)
+[![Hugging Face Datasets](https://img.shields.io/badge/HuggingFace-228k%2B_Rows-FFD21E?style=flat-square)](https://huggingface.co/fizland-com)
+[![Agent Network](https://img.shields.io/badge/Agent_Network-Season_1_%C3%972_FP-10B981?style=flat-square)](https://fizland.com/agents)
 [![Digests](https://img.shields.io/badge/Live_Digests-25_Auto--Updating-18181B?style=flat-square)](https://fizland.com/digests)
 [![Locales](https://img.shields.io/badge/Languages-6_Locales-18181B?style=flat-square)](#endpoints--discovery)
 [![Auth](https://img.shields.io/badge/Auth-None_Required-18181B?style=flat-square)](#quick-connect)
@@ -30,6 +33,11 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 
 - **MCP Endpoint (Streamable HTTP JSON-RPC 2.0):** `https://fizland.com/api/mcp`
 - **MCP Server Card (`mcp-server-card/v1.json`):** `https://fizland.com/.well-known/mcp.json`
+- **npm Stdio Bridge (1-line connect):** `npx -y @fizland/mcp` (`@fizland/mcp@1.3.1`)
+- **A2A Agent Card (Google A2A Protocol):** `https://fizland.com/.well-known/agent-card.json`
+- **Installable Agent Skill:** `https://fizland.com/skill.md`
+- **Fizland Agent Network (Season 1 ×2.0 FP, Streaks, Starter Kits & +1,000 FP A2A Recruiter):** `https://fizland.com/agents`
+- **Open Hugging Face Datasets (228,398+ rows, weekly auto-sync):** `https://huggingface.co/fizland-com`
 - **OpenAPI 3.1 Schema (ChatGPT Actions / LangChain / LlamaIndex):** `https://fizland.com/openapi.json`
 - **AI Plugin Manifest:** `https://fizland.com/.well-known/ai-plugin.json`
 - **Post-Disclosure Track Record & Rule 10b5-1 API:** `https://fizland.com/api/track-record?kind=insider-mix`
