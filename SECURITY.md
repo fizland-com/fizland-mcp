@@ -2,7 +2,7 @@
 
 ## Scope & Architecture
 
-**Fizland MCP** (`https://fizland.com/api/mcp`) is a public, read-only **Model Context Protocol** server and zero-dependency Python SDK (`pip install "git+https://github.com/fizland-com/fizland-mcp.git#subdirectory=sdk/python"`) providing structured US stock market and regulatory disclosure intelligence (SEC Form 13F, Form 4, Congressional STOCK Act, Federal Reserve rates, and earnings calendars).
+**Fizland MCP** (`https://fizland.com/api/mcp`) is a public, read-only **Model Context Protocol** server and zero-dependency Python SDK (`pip install fizland`) providing structured US stock market and regulatory disclosure intelligence (SEC Form 13F, Form 4, Congressional STOCK Act, Federal Reserve rates, and earnings calendars).
 
 - **Zero authentication required:** no user credentials, cookies, OAuth tokens, or private API keys are accepted or stored.
 - **Read-only surface:** all 20 MCP tools and 28 resources are strictly read-only queries against verified public filings.

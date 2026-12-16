@@ -8,7 +8,7 @@
 
 [![Endpoint](https://img.shields.io/badge/MCP_Endpoint-fizland.com%2Fapi%2Fmcp-FF573F?style=flat-square)](https://fizland.com/docs/ai)
 [![Tools](https://img.shields.io/badge/Tools-20_Read--Only-18181B?style=flat-square)](#available-mcp-tools-20-read-only-tools)
-[![Python SDK](https://img.shields.io/badge/Python_SDK-pip_install_fizland-0EA5E9?style=flat-square)](#python-sdk-zero-dependencies)
+[![PyPI](https://img.shields.io/pypi/v/fizland?label=PyPI&color=0EA5E9&style=flat-square)](https://pypi.org/project/fizland/)
 [![Digests](https://img.shields.io/badge/Live_Digests-25_Auto--Updating-18181B?style=flat-square)](https://fizland.com/digests)
 [![Locales](https://img.shields.io/badge/Languages-6_Locales-18181B?style=flat-square)](#endpoints--discovery)
 [![Auth](https://img.shields.io/badge/Auth-None_Required-18181B?style=flat-square)](#quick-connect)
@@ -84,10 +84,10 @@ Add to your MCP configuration (for example `.cursor/mcp.json`):
 
 ## Python SDK (Zero Dependencies)
 
-Install directly from GitHub (standard library only, Python 3.9+, no API key required):
+Install from PyPI (standard library only, Python 3.9+, no API key required):
 
 ```bash
-pip install "git+https://github.com/fizland-com/fizland-mcp.git#subdirectory=sdk/python"
+pip install fizland
 ```
 
 ```python
