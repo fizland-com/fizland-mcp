@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "fizland"
 version = "0.3.0"
 description = "Zero-dependency Python SDK for Fizland US Smart Money & SEC Filings Intelligence (20 read-only MCP tools: 13F hedge funds, Form 4 insiders, US Congress STOCK Act, Smart Money Score & Copy-Trade Backtester)."
-readme = "../../README.md"
+readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
 authors = [{ name = "Fizland", email = "info@fizland.com" }]
