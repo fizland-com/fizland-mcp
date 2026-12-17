@@ -89,6 +89,27 @@ class FizlandClientTests(unittest.TestCase):
             self.assertTrue(req.full_url.endswith("/ru/top/biggest-ceo-insider-buys"))
             self.assertEqual(req.get_header("Accept"), "text/markdown")
 
+    def test_market_pulse_tech_pulse_and_conviction_radar(self) -> None:
+        for method_name, tool_name, kwargs in [
+            ("get_market_pulse", "get_market_pulse", {"locale": "de"}),
+            ("get_tech_pulse", "get_tech_pulse", {"locale": "es"}),
+            ("get_insider_conviction_radar", "get_insider_conviction_radar", {"ticker": "NVDA", "window_days": 60, "locale": "en"}),
+        ]:
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "result": {
+                    "content": [{"type": "text", "text": f"# {tool_name}"}],
+                    "structuredContent": {"ok": True},
+                },
+            }
+            with patch("urllib.request.urlopen", return_value=_FakeResponse(json.dumps(payload))) as mock_open:
+                client = FizlandClient()
+                res = getattr(client, method_name)(**kwargs)
+                self.assertEqual(res.tool, tool_name)
+                body = json.loads(mock_open.call_args[0][0].data.decode("utf-8"))
+                self.assertEqual(body["params"]["name"], tool_name)
+
 
 if __name__ == "__main__":
     unittest.main()

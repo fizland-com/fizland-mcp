@@ -7,7 +7,7 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fizland-com-fizland-mcp-f0e86802/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fizland-com-fizland-mcp-f0e86802)
 
 [![Endpoint](https://img.shields.io/badge/MCP_Endpoint-fizland.com%2Fapi%2Fmcp-FF573F?style=flat-square)](https://fizland.com/docs/ai)
-[![Tools](https://img.shields.io/badge/Tools-20_Read--Only-18181B?style=flat-square)](#available-mcp-tools-20-read-only-tools)
+[![Tools](https://img.shields.io/badge/Tools-23_Read--Only-18181B?style=flat-square)](#available-mcp-tools-23-read-only-tools)
 [![PyPI](https://img.shields.io/pypi/v/fizland?label=PyPI&color=0EA5E9&style=flat-square)](https://pypi.org/project/fizland/)
 [![npm](https://img.shields.io/npm/v/%40fizland%2Fmcp?label=npm%20%40fizland%2Fmcp&color=CB3837&style=flat-square)](https://www.npmjs.com/package/@fizland/mcp)
 [![Hugging Face Datasets](https://img.shields.io/badge/HuggingFace-228k%2B_Rows-FFD21E?style=flat-square)](https://huggingface.co/fizland-com)
@@ -48,7 +48,7 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 
 | Capability | **Fizland MCP** | OQRO | Equibles | Quiver Quantitative | LuxAlgo | Kavout |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Zero-Auth Public MCP (`$0`)** | **Yes (20 tools)** | OAuth2 (`401`) | OAuth2 (`100/day`) | Paid (`$30–$75/mo`) | No | No |
+| **Zero-Auth Public MCP (`$0`)** | **Yes (23 tools + 6 prompts)** | OAuth2 (`401`) | OAuth2 (`100/day`) | Paid (`$30–$75/mo`) | No | No |
 | **US Equities & ETFs Covered** | **11,400+** | ~5,000 | ~6,000 | US subset | Chart only | US subset |
 | **SEC 13F + Form 4 (Non-10b5-1) + Congress** | **All 3 audited** | Partial | Partial | Yes (paid) | No | Partial |
 | **Post-Disclosure Track Record (`+30d/+90d/+180d`)** | **Yes (zero look-ahead)** | No | No | Paid | No | No |
@@ -56,7 +56,7 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 | **Languages (`en/ru/uk/es/pt-BR/de`)** | **6 locales** | EN only | EN only | EN only | EN only | EN only |
 | **`Accept: text/markdown` + RSS + JSON Feed** | **Yes** | Markdown only | No | No | No | No |
 
-Full side-by-side benchmarks: [Best Stock Market MCP Servers (2026)](https://fizland.com/research/best-stock-market-mcp-servers-2026) · [Fizland vs OQRO](https://fizland.com/compare/fizland-vs-oqro) · [Fizland vs Equibles](https://fizland.com/compare/fizland-vs-equibles) · [Fizland vs Quiver](https://fizland.com/compare/fizland-vs-quiver-quantitative) · [All 11 Comparisons](https://fizland.com/compare).
+Full side-by-side benchmarks: [Best Stock Market MCP Servers (2026)](https://fizland.com/research/best-stock-market-mcp-servers-2026) · [US Market Pulse](https://fizland.com/market-pulse) · [US Tech & AI Pulse](https://fizland.com/tech-pulse) · [Fizland vs GetMarketAlerts](https://fizland.com/compare/fizland-vs-getmarketalerts) · [Fizland vs Ducky Stocks](https://fizland.com/compare/fizland-vs-ducky-stocks) · [All 13 Comparisons](https://fizland.com/compare).
 - **Markdown Negotiation:** Send `Accept: text/markdown` or append `?format=markdown` to any public `https://fizland.com/...` URL
 - **RSS 2.0 & JSON Feed 1.1:** `https://fizland.com/feed.xml` · `https://fizland.com/feed.json` · `https://fizland.com/digests/feed.xml`
 - **LLMs Guides:** `/llms.txt` · `/llms-full.txt` · `/llms-ru.txt`
@@ -127,7 +127,7 @@ print(sim.structured["alphaPct"])
 | [`examples/05_n8n_smart_money_alerts_workflow.json`](./examples/05_n8n_smart_money_alerts_workflow.json) | n8n (Import JSON) | Zero-code 6-hour Smart Money leaderboard poller for Slack / Telegram / Discord |
 | [`examples/06_non_10b5_1_ceo_screener.py`](./examples/06_non_10b5_1_ceo_screener.py) | Pure Python + Fizland SDK `0.3.0` | Screens discretionary Form 4 `Code P` CEO buys (excluding Rule 10b5-1 plans) + post-disclosure `+30d/+90d/+180d` track records |
 
-## Available MCP Tools (20 Read-Only Tools)
+## Available MCP Tools (23 Read-Only Tools)
 
 | Tool | Description | Key Parameters |
 | --- | --- | --- |
@@ -151,6 +151,9 @@ print(sim.structured["alphaPct"])
 | `get_market_digests` | Access all 25 live auto-updated cross-layer Smart Money digests in 6 languages | `slug?`, `locale?` |
 | `get_smart_money_leaderboard` | Live Top-50 US stocks ranked by transparent Fizland Smart Money Score (0–100) | `limit?`, `locale?` |
 | `simulate_copy_trade_strategy` | 1Y/3Y/5Y Copy-Trade Backtester comparing 6 US Smart Money strategies vs S&P 500 (SPY) | `strategy?`, `amount?`, `horizon?`, `weighting?` |
+| `get_insider_conviction_radar` | Live SEC Form 4 Cluster Buy Radar (2+ executives buying Code P, Rule 10b5-1 filtered) + Still-Holding % verification | `ticker?`, `windowDays?`, `locale?` |
+| `get_market_pulse` | Live US Market Stress, Bottom Signals & Smart Money Pulse (0–100) from SEC Form 4 Code P + 9,570+ 13F flows | `locale?` |
+| `get_tech_pulse` | Live US Tech & AI Smart Money Pulse (0–100) across 36 major Tech, AI, semiconductor & mega-cap leaders | `locale?` |
 
 ## Direct JSON-RPC & Markdown Examples
 

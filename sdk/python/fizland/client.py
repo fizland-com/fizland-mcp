@@ -218,3 +218,21 @@ class FizlandClient:
         if slug:
             args["slug"] = slug
         return self.call_tool("get_market_digests", args)
+
+    def get_insider_conviction_radar(
+        self,
+        *,
+        ticker: str | None = None,
+        window_days: int = 90,
+        locale: str = "en",
+    ) -> ToolResponse:
+        args: dict[str, Any] = {"windowDays": window_days, "locale": locale}
+        if ticker:
+            args["ticker"] = ticker
+        return self.call_tool("get_insider_conviction_radar", args)
+
+    def get_market_pulse(self, *, locale: str = "en") -> ToolResponse:
+        return self.call_tool("get_market_pulse", {"locale": locale})
+
+    def get_tech_pulse(self, *, locale: str = "en") -> ToolResponse:
+        return self.call_tool("get_tech_pulse", {"locale": locale})
