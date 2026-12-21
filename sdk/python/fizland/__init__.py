@@ -3,4 +3,4 @@
 from .client import FizlandClient, FizlandError, ToolResponse
 
 __all__ = ["FizlandClient", "FizlandError", "ToolResponse"]
-__version__ = "0.2.0"
+__version__ = "0.5.0"

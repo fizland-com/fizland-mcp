@@ -9,7 +9,7 @@ from urllib import error, parse, request
 
 DEFAULT_BASE_URL = "https://fizland.com"
 DEFAULT_MCP_ENDPOINT = "https://fizland.com/api/mcp"
-DEFAULT_USER_AGENT = "fizland-python-sdk/0.3.0 (+https://fizland.com)"
+DEFAULT_USER_AGENT = "fizland-python-sdk/0.5.0 (+https://fizland.com)"
 
 
 class FizlandError(RuntimeError):
