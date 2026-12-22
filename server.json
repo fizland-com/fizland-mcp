@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fizland-com/fizland-mcp",
   "title": "Fizland US Stock Market & SEC Disclosures",
-  "description": "Free read-only US market MCP (23 tools, 6 prompts, 6 locales): 9,570+ SEC 13F funds, Form 4 Code P cluster buys, Smart Money Score v2.0, Congress trades (SP/[OT] isolated), Live Market & Tech/AI Pulse",
-  "version": "1.5.0",
+  "description": "Free US market MCP (33 tools, 6 locales): 9,570+ SEC 13F funds, Form 4 buys, Congress & Market Pulse",
+  "version": "1.5.1",
   "websiteUrl": "https://fizland.com",
   "repository": {
     "url": "https://github.com/fizland-com/fizland-mcp",
