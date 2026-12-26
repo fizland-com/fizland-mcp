@@ -21,6 +21,7 @@
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence/badges/score.svg)](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence)
 [![fizland-com/fizland-mcp MCP server](https://glama.ai/mcp/servers/fizland-com/fizland-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fizland-com/fizland-mcp)
 [![Fizland US Stock Market & SEC Disclosures MCP server](https://mcprush.com/badge/fizland-us-stock-market-sec-disclosures-mcp/card.svg)](https://mcprush.com/to/fizland-us-stock-market-sec-disclosures-mcp?ref=badge)
+[![Fizland MCP on AI Agents Listing](https://aiagentslisting.com/fizland-mcp/badge.svg?claim=9838926d915cec64d614dcf4ea3122d3)](https://aiagentslisting.com/mcp/fizland-mcp)
 
 [Documentation](https://fizland.com/docs/ai) · [Top Rankings](https://fizland.com/top) · [Smart Money Score (A+..F)](https://fizland.com/smart-money-score) · [2026 MCP Benchmark](https://fizland.com/research/best-stock-market-mcp-servers-2026) · [SMC vs Real SEC Data](https://fizland.com/research/smart-money-concepts-vs-sec-smart-money) · [Comparisons](https://fizland.com/compare) · [Glama Connector](https://glama.ai/mcp/connectors/com.fizland/fizland-market-intelligence) · [OpenAPI 3.1](https://fizland.com/openapi.json)
 
