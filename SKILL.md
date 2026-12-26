@@ -29,20 +29,24 @@ pip install fizland
 - **Authentication:** None (public, read-only, zero-auth).
 - **Locales:** `en`, `ru`, `uk`, `es`, `pt-BR`, `de`.
 
-Key tools (run `tools/list` for the complete live schema):
-- `search_entities(query, type?, limit?)` — resolve stock tickers, 13F funds, investors, or politicians.
+Key tools (39 read-only tools total; run `tools/list` for the complete live schema):
+- `search_entities(query, type?, limit?)` — resolve stock tickers, 9,570+ 13F funds, superinvestors (Buffett, Druckenmiller, Burry, Aschenbrenner, Ackman, Gavin Baker), or US politicians.
 - `get_stock_overview(ticker, locale?)` — 13F holders, 12-month Form 4 & STOCK Act summaries, Smart Money Score v2.0, earnings date, and canonical URLs.
 - `get_stock_13f_holders(ticker, limit?)` — ranked institutional 13F holders with reported USD value, shares, and amendment-reconciled `13F-HR/A` state.
-- `get_insider_trades(ticker?, direction?, limit?)` — open-market SEC Form 4 buys/sales with direct SEC EDGAR URLs, separating discretionary Code P from Rule 10b5-1, ESPP (`J`/`L`/`F`), trusts, and FPI exemptions.
-- `get_congress_trades(ticker?, politician?, direction?, limit?)` — House, Senate, and Executive STOCK Act disclosures with `owner_code` (`SP`/`DC`/`JT`/`Self`), `asset_class` (`ST`/`OP`/`OT`), filing lag, and primary PTR PDF links.
-- `get_fund_or_investor_portfolio(query, locale?)` — disclosed SEC 13F portfolio or STOCK Act trading history.
-- `get_smart_money_overlap(locale?)` — Strict Accumulation stocks bought simultaneously across 13F funds, discretionary Form 4 insiders, and Congress.
-- `get_insider_conviction_radar(locale?)` — cluster executive purchases and C-suite conviction rankings.
+- `get_stock_buybacks_and_cash(ticker, locale?)` — audited SEC XBRL share buybacks and cash/equivalents history.
+- `get_activist_stakes(ticker, locale?)` & `get_short_and_darkpool(ticker, locale?)` — Schedule 13D/13G activist stakes and FINRA short interest / dark-pool volume.
+- `get_government_contracts(ticker, locale?)` — USAspending.gov federal contracts and Congress trade overlap.
+- `get_insider_trades(ticker?, direction?, limit?)` & `get_form144_proposed_sales(ticker?, limit?)` — open-market SEC Form 4 buys/sales (separating discretionary Code P from Rule 10b5-1) and Form 144 proposed sales.
+- `get_congress_trades(ticker?, politician?, direction?, limit?)`, `get_congress_committee_conflicts(committee?, ticker?)` & `get_oge_executive_disclosures(ticker?, official?)` — House, Senate, and Executive disclosures with `owner_code` (`SP`/`DC`/`JT`/`Self`), `asset_class`, and primary PDF links.
+- `get_fund_or_investor_portfolio(query, locale?)` — disclosed SEC 13F portfolio or STOCK Act trading history (e.g. `"Leopold Aschenbrenner"`, `"Stanley Druckenmiller"`, `"Michael Burry"`).
+- `get_smart_money_overlap(locale?)`, `get_smart_money_screener(q?, sector?, cap?, grade?)` & `get_smart_money_leaderboard(limit?, locale?)` — Strict Accumulation stocks bought across 13F funds, Form 4 insiders, and Congress.
+- `get_quant_strategy_rankings(strategy?, limit?)`, `get_insider_floor_stocks(limit?)`, `get_red_flag_risk_stocks(limit?)` & `get_market_sector_ibsr(limit?)` — 6 proprietary Smart Money quant strategies and early-warning risk/floor radars.
+- `get_insider_conviction_radar(ticker?, windowDays?)` & `get_insider_alpha_leaderboard(ticker?, csuiteOnly?, limit?)` — cluster executive purchases and C-suite alpha rankings.
+- `compare_smart_money(tickers, locale?)` & `compare_price_history(tickers, period?)` — side-by-side multi-ticker Smart Money & performance comparisons.
+- `simulate_copy_trade_strategy(strategy?, amount?, horizon?, weighting?)` — 1Y/3Y/5Y Copy-Trade Backtester vs SPY.
 - `get_market_pulse(locale?)` & `get_tech_pulse(locale?)` — live market breadth, regime gauges, and AI/Tech sector flows.
-- `get_latest_13f_moves(locale?)` & `get_most_bought_and_sold_13f_stocks(locale?)` — latest quarterly 13F additions, exits, and net institutional flows.
-- `get_ceo_cfo_insider_buys(locale?)` — verified C-suite Form 4 Code P cash purchases.
-- `get_hedge_fund_rankings(locale?)` — daily performance rankings of disclosed 13F portfolios.
-- `get_fed_rate_outlook(locale?)` & `get_ipo_and_fundraising(locale?)` — NY Fed EFFR, FOMC odds, IPOs, and VC/corporate financing.
+- `get_latest_fund_moves(locale?)` & `get_institutional_net_flows(locale?)` — latest quarterly 13F additions, exits, and net institutional flows.
+- `get_ceo_cfo_insider_buys(locale?)`, `get_hedge_fund_rankings(locale?)`, `get_market_movers_smart_money(locale?)`, `get_analyst_consensus_smart_money(locale?)`, `get_earnings_calendar(locale?)`, `get_fed_rate_outlook(locale?)`, `get_ipo_and_fundraising(locale?)`, `get_market_digests(slug?, locale?)`, `get_official_dataset(source, ticker?)` & `get_data_coverage()`.
 
 ### 2. OpenAPI 3.1 / ChatGPT Custom GPT Actions
 - **OpenAPI 3.1 Schema:** `https://fizland.com/openapi.json`

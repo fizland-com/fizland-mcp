@@ -7,7 +7,7 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fizland-com-fizland-mcp-f0e86802/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fizland-com-fizland-mcp-f0e86802)
 
 [![Endpoint](https://img.shields.io/badge/MCP_Endpoint-fizland.com%2Fapi%2Fmcp-FF573F?style=flat-square)](https://fizland.com/docs/ai)
-[![Tools](https://img.shields.io/badge/Tools-23_Read--Only-18181B?style=flat-square)](#available-mcp-tools-23-read-only-tools)
+[![Tools](https://img.shields.io/badge/Tools-39_Read--Only-18181B?style=flat-square)](#available-mcp-tools-39-read-only-tools)
 [![PyPI](https://img.shields.io/pypi/v/fizland?label=PyPI&color=0EA5E9&style=flat-square)](https://pypi.org/project/fizland/)
 [![npm](https://img.shields.io/npm/v/%40fizland%2Fmcp?label=npm%20%40fizland%2Fmcp&color=CB3837&style=flat-square)](https://www.npmjs.com/package/@fizland/mcp)
 [![Hugging Face Datasets](https://img.shields.io/badge/HuggingFace-228k%2B_Rows-FFD21E?style=flat-square)](https://huggingface.co/fizland-com)
@@ -36,7 +36,8 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 - **MCP Server Card (`mcp-server-card/v1.json`):** `https://fizland.com/.well-known/mcp.json`
 - **npm Stdio Bridge (1-line connect):** `npx -y @fizland/mcp` (`@fizland/mcp@1.3.1`)
 - **A2A Agent Card (Google A2A Protocol):** `https://fizland.com/.well-known/agent-card.json`
-- **Installable Agent Skill:** `https://fizland.com/skill.md`
+- **Installable Agent Skill (`skills.sh`):** `npx skills add fizland-com/fizland-mcp` · `https://fizland.com/skill.md`
+- **Open CC-BY-4.0 Q4 2026 13F Study & CSV:** `https://fizland.com/research/q4-2026-13f-winners-losers` · `https://fizland.com/api/research/datasets/q4-2026-13f-winners-losers?format=csv`
 - **Fizland Agent Network (Season 1 ×2.0 FP, Streaks, Starter Kits & +1,000 FP A2A Recruiter):** `https://fizland.com/agents`
 - **Open Hugging Face Datasets (228,398+ rows, weekly auto-sync):** `https://huggingface.co/fizland-com`
 - **OpenAPI 3.1 Schema (ChatGPT Actions / LangChain / LlamaIndex):** `https://fizland.com/openapi.json`
@@ -49,7 +50,7 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 
 | Capability | **Fizland MCP** | OQRO | Equibles | Quiver Quantitative | LuxAlgo | Kavout |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Zero-Auth Public MCP (`$0`)** | **Yes (23 tools + 6 prompts)** | OAuth2 (`401`) | OAuth2 (`100/day`) | Paid (`$30–$75/mo`) | No | No |
+| **Zero-Auth Public MCP (`$0`)** | **Yes (39 tools + 6 prompts)** | OAuth2 (`401`) | OAuth2 (`100/day`) | Paid (`$30–$75/mo`) | No | No |
 | **US Equities & ETFs Covered** | **11,400+** | ~5,000 | ~6,000 | US subset | Chart only | US subset |
 | **SEC 13F + Form 4 (Non-10b5-1) + Congress** | **All 3 audited** | Partial | Partial | Yes (paid) | No | Partial |
 | **Post-Disclosure Track Record (`+30d/+90d/+180d`)** | **Yes (zero look-ahead)** | No | No | Paid | No | No |
@@ -57,7 +58,7 @@ Free, public, read-only **Model Context Protocol (MCP)** server, **OpenAPI 3.1**
 | **Languages (`en/ru/uk/es/pt-BR/de`)** | **6 locales** | EN only | EN only | EN only | EN only | EN only |
 | **`Accept: text/markdown` + RSS + JSON Feed** | **Yes** | Markdown only | No | No | No | No |
 
-Full side-by-side benchmarks: [Best Stock Market MCP Servers (2026)](https://fizland.com/research/best-stock-market-mcp-servers-2026) · [US Market Pulse](https://fizland.com/market-pulse) · [US Tech & AI Pulse](https://fizland.com/tech-pulse) · [Fizland vs GetMarketAlerts](https://fizland.com/compare/fizland-vs-getmarketalerts) · [Fizland vs Ducky Stocks](https://fizland.com/compare/fizland-vs-ducky-stocks) · [All 13 Comparisons](https://fizland.com/compare).
+Full side-by-side benchmarks: [Best Stock Market MCP Servers (2026)](https://fizland.com/research/best-stock-market-mcp-servers-2026) · [US Market Pulse](https://fizland.com/market-pulse) · [US Tech & AI Pulse](https://fizland.com/tech-pulse) · [Fizland vs Stockcircle](https://fizland.com/compare/fizland-vs-stockcircle) · [Fizland vs HedgeFollow](https://fizland.com/compare/fizland-vs-hedgefollow) · [All 18 Comparisons](https://fizland.com/compare).
 - **Markdown Negotiation:** Send `Accept: text/markdown` or append `?format=markdown` to any public `https://fizland.com/...` URL
 - **RSS 2.0 & JSON Feed 1.1:** `https://fizland.com/feed.xml` · `https://fizland.com/feed.json` · `https://fizland.com/digests/feed.xml`
 - **LLMs Guides:** `/llms.txt` · `/llms-full.txt` · `/llms-ru.txt`
@@ -128,33 +129,49 @@ print(sim.structured["alphaPct"])
 | [`examples/05_n8n_smart_money_alerts_workflow.json`](./examples/05_n8n_smart_money_alerts_workflow.json) | n8n (Import JSON) | Zero-code 6-hour Smart Money leaderboard poller for Slack / Telegram / Discord |
 | [`examples/06_non_10b5_1_ceo_screener.py`](./examples/06_non_10b5_1_ceo_screener.py) | Pure Python + Fizland SDK `0.3.0` | Screens discretionary Form 4 `Code P` CEO buys (excluding Rule 10b5-1 plans) + post-disclosure `+30d/+90d/+180d` track records |
 
-## Available MCP Tools (23 Read-Only Tools)
+## Available MCP Tools (39 Read-Only Tools)
 
 | Tool | Description | Key Parameters |
 | --- | --- | --- |
-| `search_entities` | Search 11,400+ US stocks/ETFs, 9,500+ 13F funds, superinvestors & US politicians | `query`, `type?`, `limit?` |
-| `get_stock_overview` | Full research snapshot: 13F holders, 12m Form 4 & STOCK Act summaries, earnings | `ticker`, `locale?` |
+| `search_entities` | Search 11,400+ US stocks/ETFs, 9,570+ 13F funds, superinvestors (Buffett, Druckenmiller, Burry, Aschenbrenner, Ackman) & US politicians | `query`, `type?`, `limit?` |
+| `get_stock_overview` | Full research snapshot: 13F holders, 12m Form 4 & STOCK Act summaries, Smart Money Score, earnings | `ticker`, `locale?` |
 | `compare_smart_money` | Compare 2–5 US stocks side by side across live price, 13F holders/flows, Form 4, Congress & analyst targets | `tickers`, `locale?` |
+| `compare_price_history` | Normalized multi-ticker price & performance comparison (`1m`/`3m`/`1y`/`3y`/`5y`/`10y`) | `tickers`, `period?` |
 | `get_stock_13f_holders` | Top institutional SEC Form 13F holders ranked by reported USD position value | `ticker`, `limit?` |
+| `get_stock_buybacks_and_cash` | Audited SEC XBRL share buybacks & cash/equivalents history for a US stock | `ticker`, `locale?` |
+| `get_activist_stakes` | SEC Schedule 13D/13G activist & passive >5% ownership stakes | `ticker`, `locale?` |
+| `get_short_and_darkpool` | FINRA short interest, days-to-cover & off-exchange dark-pool activity | `ticker`, `locale?` |
+| `get_government_contracts` | US federal government contract awards (USAspending.gov) & Congress overlap | `ticker`, `locale?` |
+| `get_official_dataset` | Direct query into audited primary datasets (`xbrl`, `sec-13dg`, `sec-form144`, `sec-8k`) | `source`, `ticker?`, `locale?` |
 | `get_insider_trades` | Open-market SEC Form 4 corporate insider buys/sales with SEC EDGAR links | `ticker?`, `direction?`, `limit?` |
 | `get_ceo_cfo_insider_buys` | Verified open-market cash stock purchases (Form 4 Code P) by CEOs, CFOs & Chairs | `locale?` |
+| `get_form144_proposed_sales` | SEC Form 144 notices of proposed restricted/control stock sales | `ticker?`, `limit?`, `locale?` |
 | `get_congress_trades` | US House, Senate & Executive STOCK Act stock trades with filing links | `ticker?`, `politician?`, `direction?`, `limit?` |
+| `get_congress_committee_conflicts` | Cross-checks congressional committee jurisdictions against disclosed stock trades | `committee?`, `ticker?`, `windowDays?`, `locale?` |
+| `get_oge_executive_disclosures` | US Executive Branch OGE Form 278e/278-T financial disclosures | `ticker?`, `official?`, `limit?`, `locale?` |
 | `get_fund_or_investor_portfolio` | Disclosed 13F portfolio or STOCK Act trading profile by slug or name | `query`, `locale?` |
 | `get_latest_fund_moves` | Latest quarterly SEC 13F portfolio moves: new positions, increases & exits across all funds | `locale?` |
-| `get_institutional_net_flows` | Most bought (net accumulation) and most sold US stocks across 9,500+ 13F funds | `locale?` |
+| `get_institutional_net_flows` | Most bought (net accumulation) and most sold US stocks across 9,570+ 13F funds | `locale?` |
 | `get_hedge_fund_rankings` | Daily performance leaderboard of disclosed SEC 13F hedge fund portfolios | `locale?` |
 | `get_smart_money_overlap` | Multi-layer Smart Money confluence across 13F funds, Form 4 insiders & Congress | `locale?` |
+| `get_smart_money_screener` | Filter US stocks by Smart Money grade, sector, market cap & query | `q?`, `sector?`, `cap?`, `grade?` |
+| `get_smart_money_leaderboard` | Live Top-50 US stocks ranked by transparent Fizland Smart Money Score (0–100) | `limit?`, `locale?` |
+| `get_quant_strategy_rankings` | 6 proprietary Smart Money quantitative strategy rankings | `strategy?`, `limit?`, `locale?` |
+| `get_insider_alpha_leaderboard` | Top-performing corporate insiders ranked by post-disclosure excess return | `ticker?`, `csuiteOnly?`, `windowDays?`, `limit?` |
+| `get_insider_conviction_radar` | Live SEC Form 4 Cluster Buy Radar (2+ executives buying Code P, Rule 10b5-1 filtered) | `ticker?`, `windowDays?`, `locale?` |
+| `get_insider_floor_stocks` | Stocks showing insider valuation-floor cluster buying signals | `limit?`, `locale?` |
+| `get_red_flag_risk_stocks` | Early-warning red-flag stocks (concentrated insider selling, 13F exits, Form 144 clusters) | `limit?`, `locale?` |
+| `get_market_sector_ibsr` | Market-wide & sector Insider Buy-to-Sell Ratio (IBSR) early-warning radar | `limit?`, `locale?` |
+| `simulate_copy_trade_strategy` | 1Y/3Y/5Y Copy-Trade Backtester comparing 6 US Smart Money strategies vs S&P 500 (SPY) | `strategy?`, `amount?`, `horizon?`, `weighting?` |
 | `get_market_movers_smart_money` | Live US stock gainers, losers & most active movers crossed with 13F ownership | `locale?` |
 | `get_analyst_consensus_smart_money` | Top Wall Street Buy-rated stocks by analyst price-target upside crossed with 13F ownership | `locale?` |
 | `get_earnings_calendar` | Live upcoming US corporate earnings schedule (EPS forecasts, 13F overlap) & macro events | `locale?` |
 | `get_fed_rate_outlook` | Live NY Fed EFFR, official FOMC schedule & market-implied rate decision odds | `locale?` |
 | `get_ipo_and_fundraising` | Upcoming/recent US IPO calendar entries and major corporate financing rounds | `locale?` |
 | `get_market_digests` | Access all 25 live auto-updated cross-layer Smart Money digests in 6 languages | `slug?`, `locale?` |
-| `get_smart_money_leaderboard` | Live Top-50 US stocks ranked by transparent Fizland Smart Money Score (0–100) | `limit?`, `locale?` |
-| `simulate_copy_trade_strategy` | 1Y/3Y/5Y Copy-Trade Backtester comparing 6 US Smart Money strategies vs S&P 500 (SPY) | `strategy?`, `amount?`, `horizon?`, `weighting?` |
-| `get_insider_conviction_radar` | Live SEC Form 4 Cluster Buy Radar (2+ executives buying Code P, Rule 10b5-1 filtered) + Still-Holding % verification | `ticker?`, `windowDays?`, `locale?` |
-| `get_market_pulse` | Live US Market Stress, Bottom Signals & Smart Money Pulse (0–100) from SEC Form 4 Code P + 9,570+ 13F flows | `locale?` |
-| `get_tech_pulse` | Live US Tech & AI Smart Money Pulse (0–100) across 36 major Tech, AI, semiconductor & mega-cap leaders | `locale?` |
+| `get_market_pulse` | Live US Market Stress, Bottom Signals & Smart Money Pulse (0–100) | `locale?` |
+| `get_tech_pulse` | Live US Tech & AI Smart Money Pulse (0–100) across 36 major Tech & AI leaders | `locale?` |
+| `get_data_coverage` | Live audit of dataset freshness, record counts & SEC/Congress/XBRL coverage | — |
 
 ## Direct JSON-RPC & Markdown Examples
 
